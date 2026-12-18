@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Campfire Lantern 2.0 · Styleguide</title>
+<link rel="stylesheet" href="../fonts/fonts.css" />
+<link rel="stylesheet" href="../tokens/tokens.css" />
+<link rel="stylesheet" href="../components/components.css" />
+<style>
+  body { margin: 0; background: var(--cl-canvas); color: var(--cl-ink); font: 400 14px/1.55 var(--cl-font-sans); }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 36px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--cl-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .sw { width: 112px; cursor: pointer; font: 11px var(--cl-font-mono); color: var(--cl-muted); }
+  .sw i { display: block; height: 44px; border-radius: 10px; border: 1px solid var(--cl-line); margin-bottom: 4px; }
+  .sec { border-top: 1px solid var(--cl-line); padding-top: 22px; }
+</style>
+</head>
+<body class="cl-root">
+<main>
+  <div>
+    <span style="font:700 11px var(--cl-font-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--cl-accent)">Design system</span>
+    <h1>Campfire Lantern 2.0</h1>
+    <p style="color:var(--cl-muted);margin:4px 0 14px">Flat, line-based, keyboard-first. Dark is the default. <a href="app.html" style="color:var(--cl-accent-ink)">Open the full reference app →</a></p>
+    <div class="row">
+      <div class="cl-seg" id="theme"><button class="cl-on" data-t="dark">Dark</button><button data-t="light">Light</button></div>
+      <div class="cl-swatches" id="acc"></div>
+    </div>
+  </div>
+
+  <section class="sec"><h2>Surfaces &amp; ink</h2><div class="row" id="sw1"></div></section>
+  <section class="sec"><h2>Methods</h2><div class="row"><span class="cl-vb cl-m-get">GET</span><span class="cl-vb cl-m-query">QUERY</span><span class="cl-vb cl-m-post">POST</span><span class="cl-vb cl-m-put">PUT</span><span class="cl-vb cl-m-patch">PATCH</span><span class="cl-vb cl-m-del">DELETE</span></div></section>
+  <section class="sec"><h2>Buttons &amp; badges</h2><div class="row"><button class="cl-btn cl-pri">Send <kbd>Ctrl ↵</kbd></button><button class="cl-btn">Secondary</button><button class="cl-btn cl-danger">Delete</button><button class="cl-btn cl-ghost">Ghost</button><span class="cl-bd cl-ok">Passed</span><span class="cl-bd cl-warn">Drift</span><span class="cl-bd cl-err">Failed</span><span class="cl-bd cl-info">Info</span><span class="cl-sw cl-on"></span></div></section>
+  <section class="sec"><h2>Tabs</h2><div class="cl-ctabs"><button class="cl-ct">Params</button><button class="cl-ct cl-on">Body</button><button class="cl-ct">Auth</button><button class="cl-ct">Scripts</button></div></section>
+  <section class="sec"><h2>Fields</h2><div class="cl-g2"><div class="cl-field"><label>Name</label><input class="cl-inp cl-sans" value="Staging EU"></div><div class="cl-field"><label>Value</label><input class="cl-inp" value="https://api.example.com"></div></div></section>
+  <section class="sec"><h2>Table</h2><table class="cl-kv"><tr><th>Key</th><th>Value</th></tr><tr><td>base_url</td><td>https://staging.billing.local</td></tr><tr><td>token</td><td>•••KEYCHAIN•••</td></tr></table></section>
+  <section class="sec"><h2>Network waterfall</h2><div class="cl-wf"><div class="cl-wf-r"><span class="cl-lab"><i class="cl-dot cl-c-dns"></i>DNS</span><div class="cl-track"><div class="cl-bar cl-c-dns" style="left:0;width:4%"></div></div><span class="cl-ms">8.0</span></div><div class="cl-wf-r"><span class="cl-lab"><i class="cl-dot cl-c-ttfb"></i>Waiting</span><div class="cl-track"><div class="cl-bar cl-c-ttfb" style="left:28%;width:64%"></div></div><span class="cl-ms">142.0</span></div></div></section>
+</main>
+<script>
+  const root = document.documentElement;
+  const names = ['canvas','surface','side','sunken','ink','muted','line','line-strong','accent','accent-soft','accent-ink','ok','warn','danger'];
+  function paint() { document.getElementById('sw1').innerHTML = names.map(n => `<div class="sw"><i style="background:var(--cl-${n})"></i>--cl-${n}</div>`).join(''); }
+  document.getElementById('theme').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; root.dataset.theme = b.dataset.t; document.querySelectorAll('#theme button').forEach(x => x.classList.toggle('cl-on', x === b)); paint(); };
+  const accents = ['blue','indigo','flame','emerald','ocean','berry'];
+  const a = document.getElementById('acc');
+  a.innerHTML = accents.map(k => `<button class="cl-swt" data-a="${k}" title="${k}" style="width:26px;height:26px;background:var(--cl-accent)"></button>`).join('');
+  accents.forEach((k, i) => { const b = a.children[i]; root.dataset.accent = k; b.style.background = getComputedStyle(root).getPropertyValue('--cl-accent'); }); root.dataset.accent = 'blue';
+  a.onclick = e => { const b = e.target.closest('[data-a]'); if (b) { root.dataset.accent = b.dataset.a; paint(); } };
+  paint();
+</script>
+</body>
+</html>
