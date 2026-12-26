@@ -22,20 +22,39 @@
   --color-accent-ink: var(--cl-accent-ink);
   --color-on-accent: var(--cl-on-accent);
   --color-ok: var(--cl-ok);
+  --color-ok-soft: var(--cl-ok-soft);
+  --color-ok-ink: var(--cl-ok-ink);
   --color-warn: var(--cl-warn);
+  --color-warn-soft: var(--cl-warn-soft);
+  --color-warn-ink: var(--cl-warn-ink);
   --color-danger: var(--cl-danger);
+  --color-danger-soft: var(--cl-danger-soft);
+  --color-danger-ink: var(--cl-danger-ink);
   --color-info: var(--cl-info);
+  --color-info-soft: var(--cl-info-soft);
+  --color-info-ink: var(--cl-info-ink);
+  --color-overlay: var(--cl-overlay);
   --color-blue: var(--cl-blue);
+  --color-blue-soft: var(--cl-blue-soft);
+  --color-blue-ink: var(--cl-blue-ink);
   --color-violet: var(--cl-violet);
+  --color-violet-soft: var(--cl-violet-soft);
+  --color-violet-ink: var(--cl-violet-ink);
   --color-teal: var(--cl-teal);
+  --color-teal-soft: var(--cl-teal-soft);
+  --color-teal-ink: var(--cl-teal-ink);
   --color-rose: var(--cl-rose);
+  --color-rose-soft: var(--cl-rose-soft);
+  --color-rose-ink: var(--cl-rose-ink);
   --color-flame: var(--cl-flame);
+  --color-flame-soft: var(--cl-flame-soft);
+  --color-flame-ink: var(--cl-flame-ink);
   --color-method-get: var(--cl-method-get);
+  --color-method-query: var(--cl-method-query);
   --color-method-post: var(--cl-method-post);
   --color-method-put: var(--cl-method-put);
   --color-method-patch: var(--cl-method-patch);
   --color-method-delete: var(--cl-method-delete);
-  --color-method-query: var(--cl-method-query);
   --color-syn-key: var(--cl-syn-key);
   --color-syn-string: var(--cl-syn-string);
   --color-syn-number: var(--cl-syn-number);
@@ -50,4 +69,5 @@
   --radius-panel: var(--cl-radius-panel);
 
   --shadow-popover: var(--cl-shadow-popover);
+  --shadow-modal: var(--cl-shadow-modal);
 }
