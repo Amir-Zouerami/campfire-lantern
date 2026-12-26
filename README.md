@@ -3,6 +3,8 @@
 A warm, flat, keyboard-first design system with a dark default and a matching light mode. Built for **[TAPA](https://github.com/Amir-Zouerami/TAPA)** and usable in any developer tool.
 
 
+**[Open the live gallery →](https://amir-zouerami.github.io/campfire-lantern/)**
+
 ![Component gallery, dark](screenshots/gallery-dark.png)
 ![Component gallery, light](screenshots/gallery-light.png)
 
