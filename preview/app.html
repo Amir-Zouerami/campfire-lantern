@@ -312,6 +312,7 @@ pre.code{margin:0;font:13px/1.75 var(--mono);color:var(--ink);white-space:pre-wr
 .prose pre{background:var(--sunken);padding:14px 16px;border-radius:10px;font:12.5px/1.7 var(--mono);overflow:auto;margin:10px 0}
 .prose table{width:100%;border-collapse:collapse;margin:8px 0}.prose td,.prose th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}.prose td:first-child{font-family:var(--mono);color:var(--accent-ink);white-space:nowrap}.prose th{font:700 10.5px var(--font);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .rcol>*{flex-shrink:0}.prose{gap:0}
+.prose{max-width:760px;margin:0 auto;width:100%}.pane{max-width:760px;margin:0 auto;width:100%;display:flex;flex-direction:column;gap:var(--gap)}.pane>*{flex:none}
 
 </style>
 </head>
@@ -463,12 +464,10 @@ pre.code{margin:0;font:13px/1.75 var(--mono);color:var(--ink);white-space:pre-wr
     </section>
 
     <!-- GUIDE -->
-    <section class="page" id="pg-guide"><div class="split2"><div class="lcol" id="guideToc"></div><div class="rcol prose" id="guideBody"></div></div></section>
+    <section class="page" id="pg-guide"><div class="split2"><div class="lcol" id="guideToc"></div><div class="rcol"><div class="prose" id="guideBody"></div></div></div></section>
 
     <!-- SETTINGS -->
-    <section class="page" id="pg-settings">
-      <div class="pbody" id="settingsBody"></div>
-    </section>
+    <section class="page" id="pg-settings"><div class="split2"><div class="lcol" id="settingsNav"></div><div class="rcol"><div class="pane" id="settingsBody"></div></div></div></section>
   </main>
 </div>
 
@@ -706,7 +705,7 @@ const REQPANE={
  body:()=>`<div class="row" style="margin-bottom:10px"><div class="seg"><button class="on">JSON</button><button>Form</button><button>Text</button><button>GraphQL</button><button>Binary</button></div><span class="lbl">application/json</span></div><div class="lines"><div class="ln">1\n2\n3\n4\n5\n6\n7</div><pre class="code">{\n${J('customer_id','<span class="var ok" data-v="customer_id">{{customer_id}}</span>',1)}\n${J('currency','<span class="ss">"EUR"</span>',1)}\n${J('auto_advance','<span class="sb">true</span>',1)}\n${J('line_items','[ { <span class="sk">"sku"</span>: <span class="ss">"pro_seat"</span>, <span class="sk">"qty"</span>: <span class="sn">5</span> } ]')}\n}</pre></div>`,
  auth:()=>`<div class="g2"><div class="field"><label>Type</label><div data-dd="No auth|Bearer token|Basic|API key|OAuth 2.0|AWS Signature" data-val="Bearer token"></div></div><div class="field"><label>Token <span class="bd vio" style="margin-left:6px">🔒 keychain</span></label><input class="inp" type="password" value="••••••••••••••"></div></div><p class="lbl" style="margin-top:14px">The token is kept in your OS keychain and never written to the workspace file.</p>`,
  scripts:()=>`<div class="field"><label>Pre-request</label><textarea class="ta" style="min-height:90px">Tapa.variables.set("ts", Date.now());</textarea></div><div class="field" style="margin-top:12px"><label>Post-response</label><textarea class="ta" style="min-height:90px">const body = Tapa.response.json();\nTapa.variables.set("invoice_id", body.id);</textarea></div>`,
- tests:()=>`<table class="kv"><tr><th></th><th>Assertion</th><th>Result</th></tr>${['status is 201','body.id starts with inv_','response time < 500 ms','content-type is JSON'].map(a=>`<tr><td class="cb1"><span class="cb on"></span></td><td>${a}</td><td><span class="bd ok">Passed</span></td></tr>`).join('')}<tr><td></td><td style="color:var(--muted)">Add assertion…</td><td></td></tr></table>`};
+ tests:()=>`<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="lbl">Each test is written as code underneath, so the CLI and CI run it too.</span><div class="seg"><button class="on">Builder</button><button>Code</button></div></div>${[["status is 201","Status code","equals","201"],["body.id starts with inv_","Body field","matches pattern","^inv_"],["response time under 500 ms","Response time (ms)","is less than","500"],["content-type is JSON","Header","contains","json"]].map(r=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row"><div class="sw on" data-sw></div><input class="inp" style="flex:1;height:34px;font-weight:600" value="${r[0]}"></div><div class="row" style="margin:8px 0 0 46px;flex-wrap:wrap"><div data-dd="Status code|Response time (ms)|Header|Body field|Body text" data-val="${r[1]}"></div><div data-dd="equals|does not equal|is less than|contains|matches pattern|exists" data-val="${r[2]}"></div><input class="inp" style="width:170px;height:34px" value="${r[3]}"></div></div>`).join('')}<div class="row" style="margin-top:8px"><button class="btn sm">＋ Add test</button><button class="btn sm ghost">＋ Status is 200</button><button class="btn sm ghost">＋ Responds in under 500 ms</button><button class="btn sm ghost">＋ A field exists</button></div>`};
 const RESPANE={
  body:()=>`<div class="lines"><div class="ln">1\n2\n3\n4\n5\n6\n7</div><pre class="code">{\n${J('id','<span class="ss">"inv_01JFB92K4M"</span>',1)}\n${J('status','<span class="ss">"finalized"</span>',1)}\n${J('total_cents','<span class="sn">14500</span>',1)}\n${J('paid','<span class="sb">false</span>',1)}\n${J('hosted_pdf','<span class="ss">"https://cdn.local/inv_01JFB92K4M.pdf"</span>')}\n}</pre></div>`,
  headers:()=>`<table class="kv"><tr><th>Name</th><th>Value</th></tr>${[['content-type','application/json; charset=utf-8'],['x-request-id','9f2c-41aa-be07'],['cache-control','no-store'],['content-length','3481'],['strict-transport-security','max-age=63072000'],['date','Thu, 18 Dec 2026 09:18:04 GMT']].map(r=>`<tr><td class="sk">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`,
@@ -901,9 +900,10 @@ document.addEventListener('click',e=>{
 
 /* ---------- settings ---------- */
 const KEYS=COMMANDS.filter(c=>c.keys&&!c.hide);
+let setSel='appearance';
 function renderSettings(){
   const t=effective();
-  $('#settingsBody').innerHTML=`<div class="phead"><div><span class="eyebrow">System</span><h1>Settings</h1><p>Changes apply immediately and are saved on this device.</p></div></div>
+  const all=`<div class="phead"><div><span class="eyebrow">System</span><h1>Settings</h1><p>Changes apply immediately and are saved on this device.</p></div></div>
   <div class="sec"><h3>Appearance</h3>
     <div class="g2"><div class="field"><label>Theme</label><div class="seg" id="segTheme"><button data-m="dark" class="${S.mode==='dark'?'on':''}">Dark</button><button data-m="light" class="${S.mode==='light'?'on':''}">Light</button><button data-m="system" class="${S.mode==='system'?'on':''}">System</button></div></div>
     <div class="field"><label>Accent colour (app default)</label><div class="swatches" id="swatches">${Object.entries(ACCENTS).map(([k,a])=>`<button class="swt ${k===S.accent?'on':''}" data-acc="${k}" title="${a.n}" style="background:linear-gradient(135deg,${a.s[0]},${a.s[1]})">${k===S.accent?'✓':''}</button>`).join('')}</div></div></div>
@@ -911,7 +911,9 @@ function renderSettings(){
   <div class="sec"><h3>Workspace</h3><p class="hint">Each workspace can have its own colour. It shows in the status bar so you never mix workspaces up.</p>
     <div class="row"><span class="wdot" style="--wc:${curWs().c||'var(--accent)'}"></span><b>${esc(curWs().n)}</b><button class="btn sm" id="editWs">Edit workspace…</button><button class="btn sm" id="newWs">New workspace…</button></div></div>
   <div class="sec"><h3>Requests</h3>
-    <div class="g3"><div class="field"><label>Default timeout (ms)</label>${inp('30000')}</div><div class="field"><label>Max redirects</label>${inp('10')}</div><div class="field"><label>Proxy URL</label>${inp('','placeholder="http://proxy.local:3128"')}</div></div>
+    <div class="g3"><div class="field"><label>Default timeout (ms)</label>${inp('30000')}</div><div class="field"><label>Max redirects</label>${inp('10')}</div></div>
+    <div class="field" style="margin-top:14px;max-width:360px"><label>Proxy</label><div id="proxyDD"></div><p class="hint" id="proxyHint" style="margin-top:6px"></p></div>
+    <div class="g2" id="proxyCustom" style="display:none;margin-top:12px"><div class="field"><label>Proxy URL</label>${inp('','placeholder="http://proxy.local:3128"')}</div><div class="field"><label>Bypass proxy for</label>${inp('','placeholder="localhost, *.internal.example, 10.0.0.0/8"')}</div></div>
     <div class="tg2"><div><b>Follow redirects</b><span>Redirect hops are shown in the Network tab.</span></div><div class="sw on" data-sw></div></div>
     <div class="tg2"><div><b>Verify TLS certificates</b><span>Turn off only for local development servers.</span></div><div class="sw on" data-sw></div></div></div>
   <div class="sec"><h3>Storage &amp; history</h3>
@@ -923,9 +925,28 @@ function renderSettings(){
     <div class="tg2"><div><b>OS keychain</b><span>Tokens, passwords and secret variables are stored here, never in the workspace file.</span></div><span class="bd ok">● Available</span></div>
     <div class="tg2"><div><b>Allow scripts to read files</b><span>Scripts run in a sandbox with time and memory limits.</span></div><div class="sw" data-sw></div></div></div>
   <div class="sec"><h3>Help</h3><div class="row"><button class="btn" id="replayTour">Replay welcome tour</button><button class="btn" id="showKeys">Keyboard shortcuts</button><span class="lbl">TAPA 0.1 · Local workspace</span></div></div>`;
+
+  const parts=all.split(/\n  (?=<div class="sec">)/).slice(1);
+  const ID={'Appearance':'appearance','Workspace':'workspace','Requests':'requests','Storage &amp; history':'storage','Keyboard shortcuts':'keys','Security':'security','Help':'help'};
+  const SECS={};parts.forEach(p=>{const h=p.match(/<h3>(.*?)<\/h3>/)[1];SECS[ID[h]]=p.replace(/<h3>.*?<\/h3>/,'').replace(/^<div class="sec">/,'<div class="sec" style="border:0;padding:0">')});
+  SECS.agents=`<div class="sec" style="border:0;padding:0"><div class="tg2"><div><b>MCP server</b><span>Lets AI assistants use TAPA. Start it from the assistant’s settings with <code>tapa-cli mcp</code>.</span></div><span class="bd ok">● Ready</span></div>
+    <div class="tg2"><div><b>Allow agents to read</b><span>Collections, environments (secrets hidden), history.</span></div><div class="sw on" data-sw></div></div>
+    <div class="tg2"><div><b>Allow agents to edit</b><span>Create and change requests, variables and environments.</span></div><div class="sw" data-sw></div></div>
+    <div class="tg2"><div><b>Allow agents to send requests</b><span>Run saved requests, ad-hoc sends and collection runs.</span></div><div class="sw" data-sw></div></div>
+    <div class="tg2"><div><b>Never reveal secret values to agents</b><span>Agents can use a secret in a request without ever seeing it.</span></div><div class="sw on" data-sw></div></div>
+    <div class="row" style="margin-top:8px"><button class="btn danger">Disconnect all agents</button><span class="lbl">No agent connected right now.</span></div></div>`;
+  const META={appearance:['Appearance','Theme, accent colour and fonts.'],requests:['Requests','Defaults for every request you send.'],workspace:['Workspace','Name and colour of the current workspace.'],storage:['Storage & history','Where TAPA keeps your data.'],keys:['Keyboard shortcuts','VS Code defaults. Change any of them.'],security:['Security','Keychain and script sandbox.'],agents:['Agents (MCP)','What AI assistants may do in TAPA.'],help:['Help & about','Tour, shortcuts and version.']};
+  const ORDER=['appearance','requests','workspace','storage','keys','security','agents','help'];
+  $('#settingsNav').innerHTML='<div class="tg"><span>Settings</span></div>'+ORDER.map(id=>`<button class="ti ${id===setSel?'on':''}" data-sset="${id}">${META[id][0]}</button>`).join('');
+  $('#settingsBody').innerHTML=`<div class="phead"><div><span class="eyebrow">Settings</span><h1>${META[setSel][0]}</h1><p>${META[setSel][1]} Changes apply immediately.</p></div></div>`+SECS[setSel];
   hydrate($('#settingsBody'));
+  const pdd=$('#proxyDD');
+  if(pdd){const HINT={'Use system proxy (default)':'Follows your operating system proxy or the HTTP_PROXY / HTTPS_PROXY / NO_PROXY variables. A proxy set on a request still wins.','No proxy':'Connect directly and ignore any system proxy. A proxy set on a request still wins.','Custom proxy':'Send requests through this proxy. localhost and loopback addresses are not proxied.'};
+    const apply=v=>{$('#proxyHint').textContent=HINT[v];$('#proxyCustom').style.display=v==='Custom proxy'?'':'none'};
+    dd(pdd,['Use system proxy (default)','No proxy','Custom proxy'],'Use system proxy (default)',apply);apply('Use system proxy (default)')}
 }
 document.addEventListener('click',e=>{
+  const ss=e.target.closest('[data-sset]');if(ss){setSel=ss.dataset.sset;renderSettings();return}
   const m=e.target.closest('#segTheme [data-m]');if(m){S.mode=m.dataset.m;applyTheme()}
   const a=e.target.closest('[data-acc]');if(a){S.accent=a.dataset.acc;applyTheme();renderSettings();toast('Accent: '+ACCENTS[S.accent].n)}
   if(e.target.closest('#editWs'))wsDialog(wsId);if(e.target.closest('#newWs'))wsDialog();if(e.target.closest('#replayTour'))startWelcome();if(e.target.closest('#showKeys'))shortcutsDialog();
