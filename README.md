@@ -2,43 +2,62 @@
 
 A warm, flat, keyboard-first design system with a dark default and a matching light mode. Built for **[TAPA](https://github.com/Amir-Zouerami/TAPA)** and usable in any developer tool.
 
-![Reference app, dark](screenshots/app-dark.png)
-![Reference app, light](screenshots/app-light.png)
+
+![Component gallery, dark](screenshots/gallery-dark.png)
+![Component gallery, light](screenshots/gallery-light.png)
 
 ## What it gives you
 
+- **A live component gallery** ([`preview/index.html`](preview/index.html)): foundations (colour, type, spacing, radius, elevation, motion, icons, layout, RTL) and 60+ components, each with a **Code** tab you can copy. Switch theme, accent colour and text direction from the top bar.
+- **Date and time pickers** that are a joy to use: typed or picked, Gregorian, Jalali and Hijri calendars, date ranges with presets, time columns with presets, arrow-key stepping, smart normalisation (`930` becomes `09:30`).
+- **A real component library** in plain CSS and ~12 KB of dependency-free JavaScript: buttons, fields, choice controls, select and combobox, menus, tabs, dialogs, drawers, toasts, tables, charts, availability grid, timeline, empty states and more.
 - **Flat structure.** Space and one-pixel lines instead of cards. Shadows only on menus, popovers and dialogs.
 - **Dark first, light identical.** Both themes share one structure; only the palette changes.
 - **Six accent presets** (`blue`, `indigo`, `flame`, `emerald`, `ocean`, `berry`) plus an optional per-workspace colour.
-- **Self-hosted fonts:** Plus Jakarta Sans, JetBrains Mono and Vazirmatn (Persian and Arabic, RTL ready).
+- **Accessible by default:** visible focus, WAI-ARIA keyboard patterns, AA contrast, reduced-motion support, RTL ready.
+- **Self-hosted fonts:** Plus Jakarta Sans, JetBrains Mono and Vazirmatn (Persian and Arabic).
 - **Tokens in three formats:** CSS custom properties, a Tailwind v4 theme and JSON.
+
+![Date picker](screenshots/pickers-dark.png)
 
 ## What's inside
 
 | Path | Contents |
 | :-- | :-- |
+| [`preview/index.html`](preview/index.html) | The component gallery. Open it in a browser, no build step |
+| [`preview/app.html`](preview/app.html) | A full reference app: every page, tour, menus, dialogs |
 | [`tokens/tokens.css`](tokens/tokens.css) | CSS custom properties: `[data-theme="dark"]` and `[data-accent="…"]` |
 | [`tokens/tailwind-v4.css`](tokens/tailwind-v4.css) | Drop-in `@theme inline` block for Tailwind CSS v4 |
 | [`tokens/tokens.json`](tokens/tokens.json) | The same tokens as JSON, generated from `tokens.css` |
-| [`components/components.css`](components/components.css) | UI primitives, every class prefixed `cl-` |
+| [`components/kit.css`](components/kit.css) | The component library, every class prefixed `cl-` |
+| [`components/components.css`](components/components.css) | App shell and page primitives |
+| [`components/lantern.js`](components/lantern.js) | Behaviour: pickers, menus, tabs, dialogs, toasts, copy |
 | [`fonts/`](fonts/) | Variable fonts and `fonts.css` |
-| [`preview/index.html`](preview/index.html) | Styleguide: tokens, accents, components |
-| [`preview/app.html`](preview/app.html) | Full reference app: every page, tour, menus, dialogs |
-| [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Principles, colour, typography, layout, interaction rules |
+| [`COMPONENTS.md`](COMPONENTS.md) | Class and script reference |
+| [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Principles, colour, typography, layout, component rules, interaction rules |
 | [`STYLE_CONTRACT.md`](STYLE_CONTRACT.md) | Short rule list to paste into a code assistant's context |
 
 ## Quick start
 
-1. Open `preview/index.html` in a browser, or `preview/app.html` for the full app.
-2. Copy `tokens/tokens.css` into your project, and optionally `tokens/tailwind-v4.css` and `components/components.css`.
-3. Set `data-theme="dark"` or `"light"` and `data-accent="blue | indigo | flame | emerald | ocean | berry"` on the root element.
+1. Open `preview/index.html` in a browser. Click **Code** under any example and copy it.
+2. Copy `fonts/`, `tokens/tokens.css`, `components/components.css`, `components/kit.css` and (for pickers, menus, dialogs) `components/lantern.js` into your project.
+3. Set the theme and accent on the root element and add `cl-root` to your body.
 
 ```html
 <html data-theme="dark" data-accent="blue">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens/tokens.css">
+<link rel="stylesheet" href="components/components.css">
+<link rel="stylesheet" href="components/kit.css">
+<body class="cl-root">
+  <div class="cl-field">
+    <label>Due date</label>
+    <div data-cl="datepicker"><input class="cl-inp" value="2026-12-26"></div>
+  </div>
+  <script src="components/lantern.js"></script>
 ```
 
-![Styleguide, dark](screenshots/styleguide-dark.png)
-![Styleguide, light](screenshots/styleguide-light.png)
+Using it in a real product: **[TAPA](https://github.com/Amir-Zouerami/TAPA)**.
 
 ## License
 

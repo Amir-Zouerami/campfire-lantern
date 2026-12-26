@@ -1,8 +1,8 @@
 # Campfire Lantern 2.0
 
-A flat, calm, keyboard-first design system for developer tools. Born from Campfire, refined for **TAPA**. Dark is the default theme. Light uses exactly the same structure, only the palette changes.
+A flat, calm, keyboard-first design system for developer tools, used by **TAPA**. Dark is the default theme. Light uses exactly the same structure, only the palette changes.
 
-Reference implementation: [`preview/app.html`](preview/app.html) (a full app with every page). Styleguide: [`preview/index.html`](preview/index.html).
+Live gallery with every foundation and component, copyable code and theme/accent/RTL switches: [`preview/index.html`](preview/index.html). Class and script reference: [`COMPONENTS.md`](COMPONENTS.md). A full app built from it: [`preview/app.html`](preview/app.html).
 
 ## 1. Principles
 
@@ -59,9 +59,60 @@ Navigation dots use `--cl-violet`, `--cl-teal`, `--cl-rose`, `--cl-flame` for id
 
 ## 5. Components
 
-Buttons (primary gradient, secondary outline, danger outline, ghost), method labels, badges, switch, checkbox row (`chk`) for opt-in choices, segmented control, swatches, fields (filled, accent border on focus), tables (thin-line rows), tabs (underline), custom dropdown and menu (never the native select), command palette, modal, popover (variable editor), toast, spotlight tour, welcome screen.
+The full catalogue lives in the gallery ([`preview/index.html`](preview/index.html)) and the class reference ([`COMPONENTS.md`](COMPONENTS.md)). Summary of the families and their rules:
+
+- **Actions.** Primary (gradient, one per view), soft, secondary (outline), ghost, danger (outline until confirmed), icon buttons (always labelled and with a tooltip), button groups, loading state.
+- **Status.** Badges (soft + ink pairs), counts, removable tags, avatars with presence, avatar stacks.
+- **Text input.** Filled fields with an accent border and ring on focus; icon, add-on, password reveal, number stepper, character counter, textarea. Labels above, help below, an error replaces help text and is linked with `aria-describedby`.
+- **Choice.** Checkbox, radio, switch, choice cards, slider, toggle chips (weekdays). Native inputs, fully styled.
+- **Select.** Custom select and searchable combobox with highlighted matches. Never the native `<select>`.
+- **Pickers.** Date (Gregorian, Jalali, Hijri), time (typed, arrows, presets, hour and minute columns), date and time together, date range with presets. Values stay ISO and 24-hour.
+- **Navigation.** Underlined tabs, segmented control, pills, breadcrumbs, pagination, steps, vertical nav, accordion, menus with shortcuts.
+- **Feedback.** Alerts, banner, toasts, progress, spinner, skeleton, empty state.
+- **Overlays.** Dialog, confirm dialog, drawer, popover, tooltip.
+- **Data.** Table (sort, select, dense, sticky head), description list, list rows, stat tiles, vertical and horizontal bars, sparkline, legend, availability grid, timeline, code block.
 
 Menus: shortcuts in a menu row never wrap (`white-space: nowrap`), always right aligned. Every menu that lists items ends with the management link when one exists (for example "Manage environments…").
+
+### Component anatomy rules
+
+- **Heights:** controls are 30 (sm), 36 (md) or 42 (lg). A row of mixed controls uses one height.
+- **Radius:** controls 8–10px, panels 12–14px, dialogs 16px, pills and badges full.
+- **Padding:** 12px horizontal in fields, 16px in buttons, 14px in table cells, 22px in dialogs.
+- **States:** every interactive element defines rest, hover, focus-visible, active/selected, disabled. Disabled is 45% opacity and not focusable; say why in a help text or tooltip.
+- **Selection** is shown with accent colour plus a second cue (check mark, weight, underline), never colour alone.
+- **Icons** are 16px in controls, 13px inside badges and tags, 20px in empty states and dialogs.
+- **Density:** default row 36–40px; use `cl-dense` tables for long lists, never shrink the hit area of an icon button below 32px.
+
+### Forms
+
+- One column unless the fields are genuinely related (name + email). Group with a divider and a title, not a box.
+- Validate on blur, summarise on submit, focus the first invalid field. Keep what the user typed.
+- Required fields get a red asterisk; optional fields say "optional" in muted text. Do not do both.
+- Primary action bottom-right (bottom-end in RTL), cancel to its left. Destructive confirmations put the safe choice first and give it initial focus.
+
+### Dates and times
+
+- Store Gregorian `YYYY-MM-DD` and 24-hour `HH:mm`. Display and input follow the user's calendar.
+- Always allow typing. The popup is a convenience, not the only way in.
+- Offer shortcuts that match the task: Today and Yesterday for dates, workday presets and Now for times, last 7 / 30 days and this month for ranges.
+- Disabled dates are dimmed and unclickable; explain the limit in a help text.
+- Time steps: 5 minutes by default, 1 hour with Shift. Normalise partial input (`930` → `09:30`) on blur.
+
+### Data display
+
+- Numbers are monospace and right-aligned in tables; units stay attached (`84 ms`).
+- Status uses badges with text; colour is a second cue. Colours: ok green, warn amber, danger rose, info blue.
+- Charts: accent for the main series; status colours only where they mean status; always a legend and labelled axes. No gradients, no 3D, no drop shadows.
+- Empty states say what is missing and offer the one next step.
+
+### Accessibility
+
+Contrast meets WCAG AA in both themes (use `-ink` on `-soft`). Every control has a visible focus state. Menus, listboxes and tabs follow the WAI-ARIA keyboard patterns. Icon-only buttons have `aria-label`. Dialogs trap focus and restore it. Motion respects `prefers-reduced-motion`. Layout uses logical properties so RTL works unchanged.
+
+### Writing
+
+Sentence case. Verbs on buttons ("Save changes", not "OK"). Name the object in confirmations ("Delete 'Billing API'?"). Say what happens next. Never blame the user. Eyebrows are uppercased by CSS, not typed in capitals.
 
 ## 6. Interaction rules
 
@@ -74,4 +125,4 @@ Menus: shortcuts in a menu row never wrap (`white-space: nowrap`), always right 
 
 ## 7. Files
 
-`tokens/` (css, tailwind v4, json; the JSON is generated from the CSS), `fonts/`, `components/components.css` (classes prefixed `cl-`), `preview/`, `screenshots/`, and `STYLE_CONTRACT.md` (the short rule list for code assistants).
+`tokens/` (css, tailwind v4, json; the JSON is generated from the CSS), `fonts/`, `components/components.css` (app shell and page primitives), `components/kit.css` (the component library), `components/lantern.js` (behaviour for pickers, menus, tabs, dialogs, toasts), `preview/` (gallery and reference app), `screenshots/`, `COMPONENTS.md` (reference) and `STYLE_CONTRACT.md` (the short rule list for code assistants).

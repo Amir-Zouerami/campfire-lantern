@@ -19,4 +19,9 @@ Follow Campfire Lantern 2.0 strictly.
 12. Confirm anything big (bulk runs, deletes, overwrites, secret export). The safe button gets initial focus.
 13. Motion: 160ms ease-out, tiny distances, honour prefers-reduced-motion.
 14. Close icons are SVG, vertically centred. Tabs show no shortcut badges.
+15. Build UI from components/kit.css classes (cl-btn, cl-inp, cl-badge, cl-alert, cl-table, ...). See COMPONENTS.md. Do not invent new component styles; compose tokens.
+16. Dates and times: use the picker markup (data-cl="datepicker" / "timepicker" / "daterange"). Always allow typing. Store ISO dates and 24-hour times.
+17. Forms: labels above fields, help below, errors replace help and use aria-invalid + aria-describedby, validate on blur, keep the user's input.
+18. Copy: sentence case, verbs on buttons, name the object in confirmations. Never "OK" or "Are you sure?" alone.
+19. Use logical CSS properties (inline-start/end) so dir="rtl" works unchanged.
 ```
