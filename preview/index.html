@@ -227,6 +227,7 @@
 
 <main class="g-main">
 <div class="g-hero">
+  <img src="../assets/logo.svg" width="72" height="72" alt="Campfire Lantern logo" style="display:block;margin-bottom:18px;filter:drop-shadow(0 10px 24px color-mix(in srgb,var(--cl-send-a) 40%,transparent))">
   <span class="cl-eyebrow">Design system</span>
   <h1>Flat, warm, keyboard-first.</h1>
   <p>Every foundation and component of the Lantern look, live and copyable. Switch theme and accent colour in the bar above; every example follows. Open <b>Code</b> under an example, copy it, paste it into your project.</p>
@@ -256,7 +257,7 @@
 
 <section class="doc" id="colors" data-group="Foundations" data-title="Colour">
   <h2>Colour</h2>
-  <p class="lead">Click a swatch to copy its CSS variable. Values below are read live from the active theme.</p>
+  <p class="lead">Click a swatch to copy its colour value. Values below are read live from the active theme.</p>
   <h3>Surfaces, ink and lines</h3>
   <p>Canvas is the app shell and sidebar. Surface is the main workspace. Sunken marks fields, hover rows and segmented tracks.</p>
   <div class="g-sw-grid" data-swatches="canvas surface side sunken field ink muted subtle line line-strong"></div>
@@ -785,10 +786,10 @@
   function paint() {
     var cs = getComputedStyle(root);
     $$('[data-swatches]').forEach(function (g) {
-      g.innerHTML = g.dataset.swatches.split(' ').map(function (n) { var v = cs.getPropertyValue('--cl-' + n).trim(); return '<div class="g-swatch" data-copy="var(--cl-' + n + ')"><i style="background:var(--cl-' + n + ')"></i><b>--cl-' + n + '</b>' + v + '</div>'; }).join('');
+      g.innerHTML = g.dataset.swatches.split(' ').map(function (n) { var v = cs.getPropertyValue('--cl-' + n).trim(); return '<div class="g-swatch" data-copy="' + v + '" data-name="--cl-' + n + '"><i style="background:var(--cl-' + n + ')"></i><b>--cl-' + n + '</b>' + v + '</div>'; }).join('');
     });
   }
-  document.addEventListener('click', function (e) { var s = e.target.closest('[data-copy]'); if (s) { navigator.clipboard && navigator.clipboard.writeText(s.dataset.copy); Lantern.toast({ tone: 'info', title: 'Copied', text: s.dataset.copy, ms: 1600 }); } });
+  document.addEventListener('click', function (e) { var s = e.target.closest('[data-copy]'); if (s) { navigator.clipboard && navigator.clipboard.writeText(s.dataset.copy); Lantern.toast({ tone: 'info', title: 'Copied ' + s.dataset.copy, text: s.dataset.name, ms: 1800 }); } });
   paintAcc(); paintAccGrid(); paint();
 
   /* 5. icon grid */
