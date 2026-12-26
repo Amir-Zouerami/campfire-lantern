@@ -30,7 +30,7 @@ Tokens live in `tokens/tokens.css` (`--cl-*`). Canvas is the app shell and sideb
 | `--cl-line` | `#2a2b30` | `#e3e6ee` |
 | `--cl-line-strong` | `#3b3c43` | `#cdd2df` |
 
-**Accent** (`--cl-accent`, `-soft`, `-ink`, plus `--cl-send-a/-b` for the primary button gradient). Presets, set with `data-accent` on the root: `blue` (default), `indigo`, `flame`, `emerald`, `ocean`, `berry`. Each has dark and light values. The primary action is a filled gradient button, never black.
+**Accent** (`--cl-accent`, `-soft`, `-ink`, plus `--cl-send-a/-b` for the primary button gradient). Presets, set with `data-accent` on the root: `blue` (default), `indigo`, `flame`, `emerald`, `ocean`, `berry`, `rose`, `teal`, `amber`, `lime`, `slate`, `cyan`. Each has dark and light values. The primary action is a filled gradient button, never black.
 
 **Workspace colour.** Optional `--cl-workspace` on the root. When set, the status bar uses it so people never mix two workspaces up. When unset the status bar keeps its default look.
 

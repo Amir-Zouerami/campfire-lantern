@@ -332,6 +332,91 @@
   --cl-send-b: #e11d74;
 }
 
+[data-accent='rose'] {
+  --cl-accent: #be123c;
+  --cl-accent-soft: #ffe4e9;
+  --cl-accent-ink: #9f1239;
+  --cl-send-a: #e11d48;
+  --cl-send-b: #db2777;
+}
+[data-theme='dark'][data-accent='rose'] {
+  --cl-accent: #fb7185;
+  --cl-accent-soft: #3f1d26;
+  --cl-accent-ink: #fda4af;
+  --cl-send-a: #e11d48;
+  --cl-send-b: #db2777;
+}
+[data-accent='teal'] {
+  --cl-accent: #0f766e;
+  --cl-accent-soft: #d5f5f0;
+  --cl-accent-ink: #115e59;
+  --cl-send-a: #0d9488;
+  --cl-send-b: #0891b2;
+}
+[data-theme='dark'][data-accent='teal'] {
+  --cl-accent: #2dd4bf;
+  --cl-accent-soft: #12332f;
+  --cl-accent-ink: #5eead4;
+  --cl-send-a: #0d9488;
+  --cl-send-b: #0891b2;
+}
+[data-accent='amber'] {
+  --cl-accent: #b45309;
+  --cl-accent-soft: #fef0cf;
+  --cl-accent-ink: #92400e;
+  --cl-send-a: #d97706;
+  --cl-send-b: #ea580c;
+}
+[data-theme='dark'][data-accent='amber'] {
+  --cl-accent: #fbbf24;
+  --cl-accent-soft: #3a2d10;
+  --cl-accent-ink: #fcd34d;
+  --cl-send-a: #d97706;
+  --cl-send-b: #ea580c;
+}
+[data-accent='lime'] {
+  --cl-accent: #4d7c0f;
+  --cl-accent-soft: #e6f4cf;
+  --cl-accent-ink: #3f6212;
+  --cl-send-a: #65a30d;
+  --cl-send-b: #16a34a;
+}
+[data-theme='dark'][data-accent='lime'] {
+  --cl-accent: #a3e635;
+  --cl-accent-soft: #26330f;
+  --cl-accent-ink: #bef264;
+  --cl-send-a: #65a30d;
+  --cl-send-b: #16a34a;
+}
+[data-accent='slate'] {
+  --cl-accent: #475569;
+  --cl-accent-soft: #e6eaf0;
+  --cl-accent-ink: #334155;
+  --cl-send-a: #475569;
+  --cl-send-b: #64748b;
+}
+[data-theme='dark'][data-accent='slate'] {
+  --cl-accent: #94a3b8;
+  --cl-accent-soft: #232a33;
+  --cl-accent-ink: #cbd5e1;
+  --cl-send-a: #475569;
+  --cl-send-b: #64748b;
+}
+[data-accent='cyan'] {
+  --cl-accent: #0e7490;
+  --cl-accent-soft: #d4f1f8;
+  --cl-accent-ink: #155e75;
+  --cl-send-a: #0891b2;
+  --cl-send-b: #2563eb;
+}
+[data-theme='dark'][data-accent='cyan'] {
+  --cl-accent: #22d3ee;
+  --cl-accent-soft: #0e3340;
+  --cl-accent-ink: #67e8f9;
+  --cl-send-a: #0891b2;
+  --cl-send-b: #2563eb;
+}
+
 /* RTL font harmonization */
 [dir='rtl'],
 [lang='fa'],

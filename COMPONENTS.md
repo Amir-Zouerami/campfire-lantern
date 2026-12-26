@@ -50,4 +50,4 @@ Pickers dispatch a bubbling `cl-change` event whose `detail` is the value (`YYYY
 
 ## Theming
 
-Switch theme with `data-theme="dark|light"`, accent with `data-accent="blue|indigo|flame|emerald|ocean|berry"`, direction with `dir="rtl"`. Components only use tokens, so a new accent is one block of four variables (`--cl-accent`, `-soft`, `-ink`, plus `--cl-send-a/-b`).
+Switch theme with `data-theme="dark|light"`, accent with `data-accent="blue|indigo|flame|emerald|ocean|berry|rose|teal|amber|lime|slate|cyan"`, direction with `dir="rtl"`. Components only use tokens, so a new accent is one block of four variables (`--cl-accent`, `-soft`, `-ink`, plus `--cl-send-a/-b`).

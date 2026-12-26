@@ -6,3 +6,5 @@ Redistributions and derivative works must retain this notice.
 
 The bundled fonts keep their own licenses: Plus Jakarta Sans, JetBrains Mono and
 Vazirmatn are distributed under the SIL Open Font License 1.1.
+
+The gallery bundles Shiki (MIT) with the One Dark Pro and One Light themes (MIT) for code highlighting: preview/vendor/shiki-highlight.js, license in preview/vendor/LICENSE-shiki.txt.

@@ -1,4 +1,6 @@
-# 🔥 Campfire Lantern
+<p align="center"><img src="assets/logo.svg" width="96" height="96" alt="Campfire Lantern logo"></p>
+
+<h1 align="center">Campfire Lantern</h1>
 
 A warm, flat, keyboard-first design system with a dark default and a matching light mode. Built for **[TAPA](https://github.com/Amir-Zouerami/TAPA)** and usable in any developer tool.
 
@@ -10,12 +12,12 @@ A warm, flat, keyboard-first design system with a dark default and a matching li
 
 ## What it gives you
 
-- **A live component gallery** ([`preview/index.html`](preview/index.html)): foundations (colour, type, spacing, radius, elevation, motion, icons, layout, RTL) and 60+ components, each with a **Code** tab you can copy. Switch theme, accent colour and text direction from the top bar.
+- **A live component gallery** ([`preview/index.html`](preview/index.html)): foundations (colour, type, spacing, radius, elevation, motion, icons, layout, RTL) and 60+ components, each with a **Code** tab you can copy. Switch theme and accent colour from the top bar.
 - **Date and time pickers** that are a joy to use: typed or picked, Gregorian, Jalali and Hijri calendars, date ranges with presets, time columns with presets, arrow-key stepping, smart normalisation (`930` becomes `09:30`).
 - **A real component library** in plain CSS and ~12 KB of dependency-free JavaScript: buttons, fields, choice controls, select and combobox, menus, tabs, dialogs, drawers, toasts, tables, charts, availability grid, timeline, empty states and more.
 - **Flat structure.** Space and one-pixel lines instead of cards. Shadows only on menus, popovers and dialogs.
 - **Dark first, light identical.** Both themes share one structure; only the palette changes.
-- **Six accent presets** (`blue`, `indigo`, `flame`, `emerald`, `ocean`, `berry`) plus an optional per-workspace colour.
+- **Twelve accent presets** (`blue`, `indigo`, `flame`, `emerald`, `ocean`, `berry`, `rose`, `teal`, `amber`, `lime`, `slate`, `cyan`) plus an optional per-workspace colour.
 - **Accessible by default:** visible focus, WAI-ARIA keyboard patterns, AA contrast, reduced-motion support, RTL ready.
 - **Self-hosted fonts:** Plus Jakarta Sans, JetBrains Mono and Vazirmatn (Persian and Arabic).
 - **Tokens in three formats:** CSS custom properties, a Tailwind v4 theme and JSON.
@@ -35,6 +37,7 @@ A warm, flat, keyboard-first design system with a dark default and a matching li
 | [`components/components.css`](components/components.css) | App shell and page primitives |
 | [`components/lantern.js`](components/lantern.js) | Behaviour: pickers, menus, tabs, dialogs, toasts, copy |
 | [`fonts/`](fonts/) | Variable fonts and `fonts.css` |
+| [`assets/logo.svg`](assets/logo.svg) | The logo |
 | [`COMPONENTS.md`](COMPONENTS.md) | Class and script reference |
 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Principles, colour, typography, layout, component rules, interaction rules |
 | [`STYLE_CONTRACT.md`](STYLE_CONTRACT.md) | Short rule list to paste into a code assistant's context |

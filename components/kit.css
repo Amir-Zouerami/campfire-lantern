@@ -397,10 +397,10 @@
 .cl-day:hover { background: var(--cl-sunken); border-color: var(--cl-line); }
 .cl-day small { font: 9px var(--cl-font-mono); color: var(--cl-subtle); margin-top: 2px; line-height: 1; }
 .cl-day.cl-pad { color: var(--cl-subtle); opacity: .4; pointer-events: none; font-weight: 500; }
-.cl-day.cl-today::after { content: ''; position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: var(--cl-accent); }
+.cl-day.cl-today { box-shadow: inset 0 0 0 1.5px var(--cl-accent); }
 .cl-day.cl-sel, .cl-day[aria-selected='true'] { background: var(--cl-accent); color: var(--cl-on-accent); box-shadow: 0 6px 16px color-mix(in srgb, var(--cl-accent) 28%, transparent); }
 .cl-day.cl-sel small { color: color-mix(in srgb, var(--cl-on-accent) 80%, transparent); }
-.cl-day.cl-sel.cl-today::after { background: var(--cl-on-accent); }
+.cl-day.cl-sel.cl-today { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--cl-on-accent) 55%, transparent), 0 6px 16px color-mix(in srgb, var(--cl-accent) 28%, transparent); }
 .cl-day.cl-inrange { background: var(--cl-accent-soft); color: var(--cl-accent-ink); border-radius: 0; }
 .cl-day.cl-r-start { border-radius: 11px 0 0 11px; }
 .cl-day.cl-r-end { border-radius: 0 11px 11px 0; }
@@ -452,3 +452,19 @@ a.cl-btn { text-decoration: none; color: inherit; }
 a.cl-btn.cl-pri { color: #fff; }
 a.cl-btn.cl-ghost { color: var(--cl-muted); }
 .cl-col { position: relative; }
+
+/* ---------- custom scrollbars ---------- */
+.cl-root, .cl-root * { scrollbar-width: thin; scrollbar-color: var(--cl-line-strong) transparent; }
+.cl-root *::-webkit-scrollbar { width: 10px; height: 10px; }
+.cl-root *::-webkit-scrollbar-track { background: transparent; }
+.cl-root *::-webkit-scrollbar-thumb { background: var(--cl-line-strong); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+.cl-root *::-webkit-scrollbar-thumb:hover { background: var(--cl-subtle); background-clip: content-box; border: 3px solid transparent; }
+.cl-root *::-webkit-scrollbar-corner { background: transparent; }
+html.cl-root, html:has(.cl-root) { scrollbar-width: thin; scrollbar-color: var(--cl-line-strong) var(--cl-canvas); }
+
+/* ---------- syntax highlighting (Shiki, dual theme) ---------- */
+.shiki, .shiki span { color: var(--shiki-dark); font-style: normal; }
+[data-theme='light'] .shiki, [data-theme='light'] .shiki span { color: var(--shiki-light); }
+.shiki { background: transparent !important; margin: 0; }
+.cl-day.cl-inrange.cl-sel { background: var(--cl-accent); color: var(--cl-on-accent); box-shadow: none; }
+.cl-day.cl-inrange.cl-sel small { color: color-mix(in srgb, var(--cl-on-accent) 80%, transparent); }
