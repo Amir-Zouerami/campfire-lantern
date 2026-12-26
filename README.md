@@ -1,21 +1,45 @@
-# Campfire Lantern Design System (2.0)
+# 🔥 Campfire Lantern
 
-A flat, calm, keyboard-first design system extracted from **Campfire** and evolved for **TAPA**. Version 2.0 is flat (lines, not boxes), dark by default, with accent presets, per-workspace colour and self-hosted fonts. Built for fast adoption by both **human designers/developers** and **AI coding assistants**.
+A warm, flat, keyboard-first design system with a dark default and a matching light mode. Built for **[TAPA](https://github.com/Amir-Zouerami/TAPA)** and usable in any developer tool.
 
-## What’s Inside
+![Reference app, dark](screenshots/app-dark.png)
+![Reference app, light](screenshots/app-light.png)
 
-- [`preview/index.html`](preview/index.html): styleguide (tokens, accent presets, components).
-- [`preview/app.html`](preview/app.html): the full reference app with every page, the welcome tour, menus, dialogs and shortcuts.
-- [`fonts/`](fonts/): self-hosted variable fonts and `fonts.css`.
-- [`tokens/tokens.css`](tokens/tokens.css) — Framework-agnostic CSS Custom Properties (`[data-theme="dark"]` + `[data-accent="..."]`).
-- [`tokens/tailwind-v4.css`](tokens/tailwind-v4.css) — Drop-in `@theme inline` block for Tailwind CSS v4.
-- [`tokens/tokens.json`](tokens/tokens.json) — Machine-readable JSON design tokens.
-- [`components/components.css`](components/components.css) — UI primitives, all classes prefixed `cl-` (buttons, method labels, tabs, fields, tables, menus, modals, waterfall, title bar, workspace switcher).
-- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) — Principles, colours, typography, layout anatomy and interaction rules.
-- [`AI_PROMPT.md`](AI_PROMPT.md) — Copy-paste style contract for AI coding agents.
+## What it gives you
 
-## Quick Start
+- **Flat structure.** Space and one-pixel lines instead of cards. Shadows only on menus, popovers and dialogs.
+- **Dark first, light identical.** Both themes share one structure; only the palette changes.
+- **Six accent presets** (`blue`, `indigo`, `flame`, `emerald`, `ocean`, `berry`) plus an optional per-workspace colour.
+- **Self-hosted fonts:** Plus Jakarta Sans, JetBrains Mono and Vazirmatn (Persian and Arabic, RTL ready).
+- **Tokens in three formats:** CSS custom properties, a Tailwind v4 theme and JSON.
 
-1. Open `preview/index.html` in any browser to explore tokens and components interactively.
-2. Copy `tokens/tokens.css` (and optionally `tokens/tailwind-v4.css` + `components/components.css`) into your project.
-3. Toggle themes with `data-theme="dark"` and switch the accent preset with `data-accent="blue | indigo | flame | emerald | ocean | berry"`.
+## What's inside
+
+| Path | Contents |
+| :-- | :-- |
+| [`tokens/tokens.css`](tokens/tokens.css) | CSS custom properties: `[data-theme="dark"]` and `[data-accent="…"]` |
+| [`tokens/tailwind-v4.css`](tokens/tailwind-v4.css) | Drop-in `@theme inline` block for Tailwind CSS v4 |
+| [`tokens/tokens.json`](tokens/tokens.json) | The same tokens as JSON, generated from `tokens.css` |
+| [`components/components.css`](components/components.css) | UI primitives, every class prefixed `cl-` |
+| [`fonts/`](fonts/) | Variable fonts and `fonts.css` |
+| [`preview/index.html`](preview/index.html) | Styleguide: tokens, accents, components |
+| [`preview/app.html`](preview/app.html) | Full reference app: every page, tour, menus, dialogs |
+| [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) | Principles, colour, typography, layout, interaction rules |
+| [`STYLE_CONTRACT.md`](STYLE_CONTRACT.md) | Short rule list to paste into a code assistant's context |
+
+## Quick start
+
+1. Open `preview/index.html` in a browser, or `preview/app.html` for the full app.
+2. Copy `tokens/tokens.css` into your project, and optionally `tokens/tailwind-v4.css` and `components/components.css`.
+3. Set `data-theme="dark"` or `"light"` and `data-accent="blue | indigo | flame | emerald | ocean | berry"` on the root element.
+
+```html
+<html data-theme="dark" data-accent="blue">
+```
+
+![Styleguide, dark](screenshots/styleguide-dark.png)
+![Styleguide, light](screenshots/styleguide-light.png)
+
+## License
+
+Apache-2.0, see [`LICENSE`](LICENSE). Keep the attribution in [`NOTICE`](NOTICE). Bundled fonts remain under the SIL Open Font License.

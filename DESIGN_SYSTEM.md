@@ -36,6 +36,10 @@ Tokens live in `tokens/tokens.css` (`--cl-*`). Canvas is the app shell and sideb
 
 **Methods:** GET teal, QUERY sky, POST orange, PUT blue, PATCH violet, DELETE rose. **Status:** ok, warn, danger, info. **Code:** `--cl-syn-key/-string/-number/-boolean`. Code sits on the app background, never on a tinted block. **Waterfall phases:** `--cl-phase-dns/-tcp/-tls/-ttfb/-download`.
 
+**Soft and ink pairs.** Every status, identity and method colour has a `-soft` (tinted background) and `-ink` (readable text on that background) companion, for example `--cl-ok`, `--cl-ok-soft`, `--cl-ok-ink`. Use soft plus ink for badges and callouts; use the base colour for dots, bars and icons.
+
+**Layout metrics.** `--cl-titlebar-h` 38px, `--cl-statusbar-h` 28px, `--cl-sidebar-w` 268px, `--cl-pad` 26px, `--cl-gap` 20px. `--cl-shadow-sm/-popover/-modal` are the only shadows.
+
 Navigation dots use `--cl-violet`, `--cl-teal`, `--cl-rose`, `--cl-flame` for identity only.
 
 ## 3. Typography
@@ -55,7 +59,7 @@ Navigation dots use `--cl-violet`, `--cl-teal`, `--cl-rose`, `--cl-flame` for id
 
 ## 5. Components
 
-Buttons (primary gradient, secondary outline, danger outline, ghost), method labels, badges, switch, checkbox row (`chk`) for opt-in choices, segmented control, swatches, fields (filled, accent border on focus), tables (hairline rows), tabs (underline), custom dropdown and menu (never the native select), command palette, modal, popover (variable editor), toast, spotlight tour, welcome screen.
+Buttons (primary gradient, secondary outline, danger outline, ghost), method labels, badges, switch, checkbox row (`chk`) for opt-in choices, segmented control, swatches, fields (filled, accent border on focus), tables (thin-line rows), tabs (underline), custom dropdown and menu (never the native select), command palette, modal, popover (variable editor), toast, spotlight tour, welcome screen.
 
 Menus: shortcuts in a menu row never wrap (`white-space: nowrap`), always right aligned. Every menu that lists items ends with the management link when one exists (for example "Manage environments…").
 
@@ -70,4 +74,4 @@ Menus: shortcuts in a menu row never wrap (`white-space: nowrap`), always right 
 
 ## 7. Files
 
-`tokens/` (css, tailwind v4, json), `fonts/`, `components/components.css` (generated from the reference app, classes prefixed `cl-`), `preview/`.
+`tokens/` (css, tailwind v4, json; the JSON is generated from the CSS), `fonts/`, `components/components.css` (classes prefixed `cl-`), `preview/`, `screenshots/`, and `STYLE_CONTRACT.md` (the short rule list for code assistants).
